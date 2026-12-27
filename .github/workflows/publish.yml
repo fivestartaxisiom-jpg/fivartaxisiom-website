@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  SITE_ZIP_URL: https://tmpfiles.org/dl/1798346547.fd912d81bc6059ff/wRArxLZzoZlg/fivestartaxis-site.zip
+  SITE_ZIP_URL: https://tmpfiles.org/dl/1798347350.92c7fd0933d01145/w6ADxgc734mk/fivestartaxis-site.zip
 
 jobs:
   publish:

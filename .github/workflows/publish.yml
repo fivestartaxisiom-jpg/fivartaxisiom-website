@@ -1,0 +1,35 @@
+name: Publish site to gh-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  SITE_ZIP_URL: https://tmpfiles.org/dl/1798346547.fd912d81bc6059ff/wRArxLZzoZlg/fivestartaxis-site.zip
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built site
+        run: |
+          curl -sSL --retry 3 -o site.zip "$SITE_ZIP_URL"
+          file site.zip
+      - name: Unzip
+        run: |
+          mkdir -p _site
+          unzip -q -o site.zip -d _site
+          touch _site/.nojekyll
+          ls -la _site | head -20
+      - name: Push to gh-pages
+        run: |
+          cd _site
+          git init -q
+          git checkout -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Publish site"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages

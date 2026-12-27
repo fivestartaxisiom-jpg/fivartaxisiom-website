@@ -24,6 +24,7 @@ jobs:
           mkdir -p _site
           unzip -q -o site.zip -d _site
           touch _site/.nojekyll
+          echo "fivestartaxis.im" > _site/CNAME
           ls -la _site | head -20
       - name: Push to gh-pages
         run: |

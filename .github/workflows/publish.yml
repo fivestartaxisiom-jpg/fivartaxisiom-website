@@ -25,11 +25,6 @@ jobs:
           unzip -q -o site.zip -d _site
           touch _site/.nojekyll
           ls -la _site | head -20
-      - name: Rename Viano images so caches refresh
-        run: |
-          cd _site
-          for f in assets/img/viano-douglas-*; do [ -e "$f" ] && mv "$f" "$(echo "$f" | sed 's/viano-douglas-/viano-laxey-/')'; done
-          for h in *.html; do sed -i 's/viano-douglas-/viano-laxey-/g' "$h"; done
       - name: Push to gh-pages
         run: |
           cd _site

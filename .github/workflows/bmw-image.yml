@@ -1,0 +1,36 @@
+name: Update BMW 520d images
+on:
+  push:
+    paths:
+      - '.github/workflows/bmw-image.yml'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - name: Download BMW images
+        run: |
+          set -e
+          curl -sSL -A 'Mozilla/5.0' -f -o /tmp/bmw.zip 'https://files.catbox.moe/b1sdah.zip'
+          ls -la /tmp/bmw.zip
+          file /tmp/bmw.zip
+          unzip -l /tmp/bmw.zip
+      - name: Replace images
+        run: |
+          set -e
+          cd assets/img
+          unzip -o /tmp/bmw.zip
+          rm -f bmw-douglas-*.avif bmw-douglas-*.webp bmw-douglas-*.jpg bmw-520d.jpg
+          ls -la bmw-520d-*
+      - name: Commit images
+        run: |
+          set -e
+          git config user.name 'fivartaxisiom-jpg'
+          git config user.email 'fivestartaxisiom@gmail.com'
+          git add -A assets/img
+          git commit -m 'Replace BMW 520d card photos with sharp versions from full-size original; remove old BMW coast image'
+          git push origin HEAD:gh-pages

@@ -287,7 +287,11 @@
             <span class="car-card__index" aria-hidden="true">01</span>
             <p class="car-card__label"><span class="car-swatch car-swatch--white" aria-hidden="true"></span>Car 01</p>
             <figure style="margin:0 0 1.5rem;overflow:hidden;border:1px solid rgba(212,175,55,0.34);background:var(--sand)">
-              <img src="assets/img/bmw-520d.jpg" width="480" height="320" alt="White BMW 520d executive saloon on the Isle of Man coast." loading="lazy" decoding="async" style="width:100%;aspect-ratio:3/2;object-fit:cover">
+              <picture>
+                <source type="image/avif" srcset="assets/img/bmw-520d-480.avif 480w, assets/img/bmw-520d-800.avif 800w, assets/img/bmw-520d-1150.avif 1150w" sizes="(min-width: 900px) 44vw, 100vw">
+                <source type="image/webp" srcset="assets/img/bmw-520d-480.webp 480w, assets/img/bmw-520d-800.webp 800w, assets/img/bmw-520d-1150.webp 1150w" sizes="(min-width: 900px) 44vw, 100vw">
+                <img src="assets/img/bmw-520d-800.jpg" width="1150" height="766" alt="White BMW 520d executive saloon on the Isle of Man coast." loading="lazy" decoding="async" style="width:100%;aspect-ratio:3/2;object-fit:cover">
+              </picture>
             </figure>
             <h3>White BMW 520d</h3>
             <p class="car-card__type">Executive saloon</p>

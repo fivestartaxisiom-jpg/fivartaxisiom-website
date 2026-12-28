@@ -97,7 +97,7 @@
 
     <section class="section" aria-labelledby="story-title">
       <div class="container story-grid">
-        <div class="story-copy">
+        <div class="story-copy" style="grid-column:1/-1;max-width:44rem">
           <p class="eyebrow">Our story</p>
           <h2 id="story-title">Local at heart. Particular about the details.</h2>
           <p class="lead">Five Star Taxis IOM LTD was set up to give the Isle of Man a private hire service that feels considered from the first call.</p>
@@ -105,16 +105,6 @@
           <p>The business is built on a clear brand, simple ways to book and account facilities that make life easier for local companies. The standard behind it is old-fashioned. Be on time. Be smart. Be easy to deal with.</p>
         </div>
 
-        <figure class="about-figure">
-          <div class="about-figure__frame">
-            <picture>
-              <source type="image/avif" srcset="assets/img/bmw-douglas-600.avif 600w, assets/img/bmw-douglas-900.avif 900w, assets/img/bmw-douglas-1248.avif 1248w" sizes="(min-width: 900px) 46vw, 100vw">
-              <source type="image/webp" srcset="assets/img/bmw-douglas-600.webp 600w, assets/img/bmw-douglas-900.webp 900w, assets/img/bmw-douglas-1248.webp 1248w" sizes="(min-width: 900px) 46vw, 100vw">
-              <img src="assets/img/bmw-douglas-900.jpg" width="1248" height="832" alt="White BMW 520d executive saloon on the coast near Douglas." loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <figcaption>White BMW 520d · Executive saloon</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -135,7 +125,11 @@
             <span class="car-card__index" aria-hidden="true">01</span>
             <p class="car-card__label"><span class="car-swatch car-swatch--white" aria-hidden="true"></span>Car 01</p>
             <figure style="margin:0 0 1.5rem;overflow:hidden;border:1px solid rgba(212,175,55,0.34);background:var(--sand)">
-              <img src="assets/img/bmw-520d.jpg" width="480" height="320" alt="White BMW 520d executive saloon on the Isle of Man coast." loading="lazy" decoding="async" style="width:100%;aspect-ratio:3/2;object-fit:cover">
+              <picture>
+                <source type="image/avif" srcset="assets/img/bmw-520d-480.avif 480w, assets/img/bmw-520d-800.avif 800w, assets/img/bmw-520d-1150.avif 1150w" sizes="(min-width: 900px) 44vw, 100vw">
+                <source type="image/webp" srcset="assets/img/bmw-520d-480.webp 480w, assets/img/bmw-520d-800.webp 800w, assets/img/bmw-520d-1150.webp 1150w" sizes="(min-width: 900px) 44vw, 100vw">
+                <img src="assets/img/bmw-520d-800.jpg" width="1150" height="766" alt="White BMW 520d executive saloon on the Isle of Man coast." loading="lazy" decoding="async" style="width:100%;aspect-ratio:3/2;object-fit:cover">
+              </picture>
             </figure>
             <h3>White BMW 520d</h3>
             <p class="car-card__type">Executive saloon</p>

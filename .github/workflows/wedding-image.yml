@@ -18,6 +18,11 @@ jobs:
           ls -la /tmp/master.jpg
           file /tmp/master.jpg
           test $(stat -c%s /tmp/master.jpg) -gt 150000
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
       - name: Build variants
         run: |
           set -e

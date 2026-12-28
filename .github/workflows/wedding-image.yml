@@ -14,9 +14,10 @@ jobs:
           ref: gh-pages
       - name: Download cleaned master
         run: |
-          curl -sSL -A 'Mozilla/5.0' -o /tmp/master.jpg 'https://tmpfiles.org/dl/waAM8icygtpb/wedding-master.jpg'
+          curl -sSL -o /tmp/master.jpg 'https://files.catbox.moe/k4zsxp.jpg'
           ls -la /tmp/master.jpg
           file /tmp/master.jpg
+          test $(stat -c%s /tmp/master.jpg) -gt 150000
       - name: Build variants
         run: |
           set -e

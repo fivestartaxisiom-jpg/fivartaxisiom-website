@@ -1,0 +1,38 @@
+name: Build wedding cars images
+on:
+  push:
+    paths:
+      - '.github/workflows/wedding-image.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - name: Download cleaned master
+        run: |
+          curl -sSL -A 'Mozilla/5.0' -o /tmp/master.jpg 'https://tmpfiles.org/dl/waAM8icygtpb/wedding-master.jpg'
+          ls -la /tmp/master.jpg
+          file /tmp/master.jpg
+      - name: Build variants
+        run: |
+          set -e
+          mkdir -p /tmp/out
+          for W in 600 900 1152; do
+            H=$((W*2/3))
+            ffmpeg -y -loglevel error -i /tmp/master.jpg -vf "scale=$W:$H:flags=lanczos" -q:v 3 /tmp/out/wedding-cars-$W.jpg
+            ffmpeg -y -loglevel error -i /tmp/master.jpg -vf "scale=$W:$H:flags=lanczos" -c:v libwebp -quality 82 /tmp/out/wedding-cars-$W.webp
+            ffmpeg -y -loglevel error -i /tmp/master.jpg -vf "scale=$W:$H:flags=lanczos" -c:v libaom-av1 -still-picture 1 -crf 32 -cpu-used 4 /tmp/out/wedding-cars-$W.avif
+          done
+          cp /tmp/out/wedding-cars-* assets/img/
+          ls -la assets/img/wedding-cars-*
+      - name: Commit images
+        run: |
+          git config user.name 'fivartaxisiom-jpg'
+          git config user.email 'fivestartaxisiom@gmail.com'
+          git add assets/img/wedding-cars-*
+          git commit -m 'Add cleaned wedding cars photo variants'
+          git push origin HEAD:gh-pages

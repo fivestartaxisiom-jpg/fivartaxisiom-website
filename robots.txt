@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /b/
 Allow: /
 
 Sitemap: https://fivestartaxis.im/sitemap.xml

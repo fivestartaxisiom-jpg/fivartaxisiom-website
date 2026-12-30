@@ -13,7 +13,8 @@ jobs:
           ref: gh-pages
       - name: Pull boards bundle
         run: |
-          curl -fsSL -o /tmp/bundle.zip "https://files.catbox.moe/fsullg.zip"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/bundle.zip "https://tmpfiles.org/dl/wZAepi1LZL59/boards-bundle.zip"
+          ls -la /tmp/bundle.zip
           unzip -o /tmp/bundle.zip -d .
       - name: Commit and push
         run: |

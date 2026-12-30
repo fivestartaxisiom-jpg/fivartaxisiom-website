@@ -1,3 +1,4 @@
+@font-face{font-family:"Jost";src:url("/assets/fonts/jost-latin-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#050607;color:#fff;overflow:hidden}
 body{font-family:"Jost","Helvetica Neue",Arial,sans-serif}
 .board{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.6vh 3vw 3vh;background:#050607;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}

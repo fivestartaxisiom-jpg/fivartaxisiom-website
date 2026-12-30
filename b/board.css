@@ -1,0 +1,13 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#050607;color:#fff;overflow:hidden}
+body{font-family:"Jost","Helvetica Neue",Arial,sans-serif}
+.board{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.6vh 3vw 3vh;background:#050607;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.board__logo{height:19vh;max-height:190px;min-height:64px;width:auto;max-width:58vw;object-fit:contain;margin-top:.6vh;flex:0 0 auto}
+.board__middle{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:0;gap:.4vh}
+.board__name{display:flex;align-items:center;justify-content:center;width:100%;min-height:0;line-height:1.02;font-weight:700;color:#fff;letter-spacing:-.01em;padding:0 1vw}
+.board__name span{display:inline-block;font-size:160px;white-space:normal;word-break:normal;overflow-wrap:normal;max-width:96vw}
+.board__company{font-size:clamp(16px,4vh,44px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#D4AF37;line-height:1.1}
+.board__contact{flex:0 0 auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.35em 1.5em;font-size:clamp(11px,2.3vh,24px);font-weight:500;color:#D4AF37;letter-spacing:.02em;padding-bottom:.6vh}
+.board__contact span{white-space:nowrap}
+.rotate{display:none;position:fixed;inset:0;background:#050607;color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px;z-index:5;font-size:22px;font-weight:600;font-family:"Jost",Arial,sans-serif}
+.rotate small{color:#D4AF37;font-weight:500;font-size:15px}
+@media (orientation:portrait){.rotate{display:flex}}
